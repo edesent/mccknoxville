@@ -293,7 +293,7 @@ export const ministries = [
     name: "A Place at the Table",
     kicker: "Every Monday night since 2015",
     body: "What began as a ministry of MCC Knoxville is now its own 501(c)(3). Each Monday our volunteers serve more than 100 hot meals downtown, along with warm clothing in the winter, water, toiletries, and other necessities, to neighbors who are unhoused, between jobs, or working and still can’t make ends meet. The goal is a full stomach and a little dignity, too.",
-    how: "Cook, serve, sort donated clothing, or give toiletries.",
+    how: "Cook, serve, clean up, or give toiletries.",
     href: links.placeAtTheTable,
     hrefLabel: "apattknox.com",
     photo: "/photos/place-at-the-table.jpg",
