@@ -7,6 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/visit",
     "/watch",
     "/events",
+    "/gallery",
     "/about",
     "/serve",
     "/being-christian-and-gay",

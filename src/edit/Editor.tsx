@@ -31,7 +31,7 @@ type Deploy = {
   /** Where the change will appear. */
   link?: string;
 };
-type Confirm = { kind: "publish"; problems?: Record<string, string> } | { kind: "exit" } | { kind: "events" };
+type Confirm = { kind: "publish"; problems?: Record<string, string> } | { kind: "exit" } | { kind: "events" } | { kind: "gallery" };
 type FormPhoto = { key: string; url: string; src?: string; blob?: Blob; sha?: string };
 type Form = {
   replaceId?: string;
@@ -55,6 +55,7 @@ const DRAFT_KEY = "mcck-edit-draft";
 /** What we tell people a publish takes to reach the live site (Vercel build + deploy). */
 const LIVE_SECONDS = 90;
 const MAX_PHOTOS = 4;
+const MAX_GALLERY_PHOTOS = 40;
 
 const tidy = (s: string) => s.replace(/\s+/g, " ").trim();
 const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? "" : "s"}`;
@@ -253,6 +254,10 @@ export function Editor({ onClose }: { onClose: () => void }) {
   const [formError, setFormError] = useState<string | null>(null);
   const [evWork, setEvWork] = useState<string | null>(null);
   const [removing, setRemoving] = useState<ChurchEvent | null>(null);
+  // Gallery: photos currently published plus any waiting to be uploaded.
+  const [galleryPhotos, setGalleryPhotos] = useState<FormPhoto[] | null>(null);
+  const [galleryError, setGalleryError] = useState<string | null>(null);
+  const [galleryWork, setGalleryWork] = useState<string | null>(null);
 
   /** Per text node: its words as the source has them (before any edit here) and where they live. */
   const original = useRef(new WeakMap<Text, string>());
@@ -750,6 +755,95 @@ export function Editor({ onClose }: { onClose: () => void }) {
     }
   }
 
+  /* ── Actions: gallery ── */
+
+  async function openGallery() {
+    setConfirm({ kind: "gallery" });
+    setGalleryPhotos(null);
+    setGalleryError(null);
+    try {
+      const r = await fetch("/api/edit/gallery", { cache: "no-store" });
+      if (r.status === 401) return setEmail(null);
+      const j = (await r.json().catch(() => ({}))) as { photos?: { src: string }[]; error?: string };
+      if (!r.ok || !j.photos) throw new Error(j.error);
+      setGalleryPhotos(j.photos.map((p) => ({ key: p.src, src: p.src, url: p.src })));
+    } catch (e) {
+      setGalleryError(e instanceof Error && e.message ? e.message : "Couldn’t load the gallery. Try again in a minute.");
+    }
+  }
+
+  async function addGalleryPhotos(files: FileList | null) {
+    if (!files?.length || !galleryPhotos) return;
+    setGalleryWork("Getting the photos ready…");
+    setGalleryError(null);
+    const added: FormPhoto[] = [];
+    try {
+      for (const file of [...files]) {
+        if (galleryPhotos.length + added.length >= MAX_GALLERY_PHOTOS) break;
+        try {
+          const blob = await shrink(file);
+          added.push({ key: crypto.randomUUID(), blob, url: URL.createObjectURL(blob) });
+        } catch {
+          setGalleryError(`“${file.name}” couldn’t be opened. Use a JPG or PNG photo.`);
+        }
+      }
+      setGalleryPhotos((photos) => (photos ? [...photos, ...added] : photos));
+    } finally {
+      setGalleryWork(null);
+    }
+  }
+
+  function removeGalleryPhoto(key: string) {
+    setGalleryPhotos((photos) => {
+      if (!photos) return photos;
+      const photo = photos.find((p) => p.key === key);
+      if (photo?.blob) URL.revokeObjectURL(photo.url);
+      return photos.filter((p) => p.key !== key);
+    });
+  }
+
+  async function saveGallery() {
+    if (!galleryPhotos || galleryWork) return;
+    setGalleryError(null);
+    try {
+      const photos: ({ src: string } | { sha: string })[] = [];
+      for (const [i, photo] of galleryPhotos.entries()) {
+        if (photo.src) {
+          photos.push({ src: photo.src });
+          continue;
+        }
+        let sha = photo.sha;
+        if (!sha) {
+          setGalleryWork(`Uploading photo ${i + 1} of ${galleryPhotos.length}…`);
+          const r = await fetch("/api/edit/gallery/photo", { method: "POST", headers: { "content-type": "image/jpeg" }, body: photo.blob });
+          const j = (await r.json().catch(() => ({}))) as { sha?: string; error?: string };
+          if (r.status === 401) return setEmail(null);
+          if (!r.ok || !j.sha) throw new Error(j.error ?? "Uploading a photo failed.");
+          sha = j.sha;
+          photo.sha = sha;
+        }
+        photos.push({ sha });
+      }
+      setGalleryWork("Saving the gallery…");
+      const r = await fetch("/api/edit/gallery", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ photos }),
+      });
+      const j = (await r.json().catch(() => ({}))) as { error?: string; commit?: string; path?: string };
+      if (r.status === 401) return setEmail(null);
+      if (!r.ok || !j.commit) throw new Error(j.error ?? "Saving failed.");
+      setConfirm(null);
+      setNote(null);
+      setDeploy({ commit: j.commit, state: "pending", startedAt: Date.now(), what: "The photo gallery is", link: j.path });
+      setNow(Date.now());
+    } catch (e) {
+      setGalleryError(e instanceof Error ? e.message : "Saving failed. Try again.");
+    } finally {
+      setGalleryWork(null);
+    }
+  }
+
   /* ── Status line ── */
 
   const left = deploy ? Math.max(0, LIVE_SECONDS - Math.floor((now - deploy.startedAt) / 1000)) : 0;
@@ -876,6 +970,9 @@ export function Editor({ onClose }: { onClose: () => void }) {
               <div className="flex flex-wrap items-center gap-2">
                 <button type="button" onClick={openEvents} className={`${onDark} !px-4`}>
                   Events
+                </button>
+                <button type="button" onClick={openGallery} className={`${onDark} !px-4`}>
+                  Gallery
                 </button>
                 <button type="button" onClick={() => setPreview((p) => !p)} className={`${onDark} !px-4`}>
                   {preview ? "Back to editing" : "Preview"}
@@ -1060,6 +1157,64 @@ export function Editor({ onClose }: { onClose: () => void }) {
             </button>
             <button type="button" onClick={() => setConfirm(null)} className={outline}>
               Close
+            </button>
+          </div>
+        </Dialog>
+      )}
+
+      {confirm?.kind === "gallery" && (
+        <Dialog title="Photo Gallery" wide>
+          <p className="mt-3 text-[15.5px] leading-relaxed text-ink/85">
+            Add, remove or rearrange the photos shown on the Gallery page. Saving publishes the whole gallery to the live website.
+          </p>
+          {galleryError && <p className={`mt-5 text-[15px] ${danger}`}>{galleryError}</p>}
+          {!galleryPhotos && !galleryError && <p className="mt-5 text-[15px] text-muted">Loading the gallery…</p>}
+          {galleryPhotos && (
+            <>
+              {galleryPhotos.length ? (
+                <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
+                  {galleryPhotos.map((photo) => (
+                    <li key={photo.key} className="relative overflow-hidden rounded-xl bg-paper">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={photo.url} alt="Gallery preview" className="aspect-square h-full w-full object-cover" />
+                      <button
+                        type="button"
+                        onClick={() => removeGalleryPhoto(photo.key)}
+                        aria-label="Remove this photo"
+                        className="absolute right-2 top-2 grid h-9 w-9 place-items-center rounded-full bg-ink/85 text-lg text-white shadow"
+                      >
+                        ✕
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="mt-6 rounded-xl bg-paper p-5 text-[15px] text-muted">No photos yet. Add the first ones below.</p>
+              )}
+              <label className={`${outline} mt-6 cursor-pointer`}>
+                Add photos
+                <input
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp,image/heic,image/heif"
+                  multiple
+                  className="sr-only"
+                  disabled={Boolean(galleryWork) || galleryPhotos.length >= MAX_GALLERY_PHOTOS}
+                  onChange={(e) => {
+                    addGalleryPhotos(e.target.files);
+                    e.currentTarget.value = "";
+                  }}
+                />
+              </label>
+              <p className="mt-3 text-[13.5px] text-muted">Up to {MAX_GALLERY_PHOTOS} photos. New photos are resized before upload.</p>
+            </>
+          )}
+          {galleryWork && <p className="mt-5 text-[15px] text-ink/85">{galleryWork}</p>}
+          <div className="mt-7 flex flex-wrap items-center gap-3">
+            <button type="button" onClick={saveGallery} disabled={!galleryPhotos || Boolean(galleryWork)} className={solid}>
+              {galleryWork ? "Saving…" : "Save gallery"}
+            </button>
+            <button type="button" onClick={() => setConfirm(null)} disabled={Boolean(galleryWork)} className={outline}>
+              Cancel
             </button>
           </div>
         </Dialog>

@@ -9,6 +9,7 @@ const nav = [
   { href: "/visit", label: "Visit" },
   { href: "/watch", label: "Watch" },
   { href: "/events", label: "Events" },
+  { href: "/gallery", label: "Gallery" },
   { href: "/about", label: "About" },
   { href: "/serve", label: "Serve" },
   { href: "/being-christian-and-gay", label: "Faith & Pride" },
