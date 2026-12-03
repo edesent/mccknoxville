@@ -80,11 +80,9 @@ export default function EssayPage() {
             <div className="mt-8 rounded-[1.5rem] bg-night p-6 text-white">
               <p className="font-extrabold">Want to go deeper?</p>
               <p className="mt-2 text-sm text-white/75">
-                Rev. Colleen Darraugh’s 10-session course, free with code <span className="font-mono font-bold text-r3">FREEMCC</span>.
+                Rev. Colleen Darraugh’s 10-session online course on Homosexuality and the Bible{" "}
+                <span className="font-bold text-r3">COMING SOON</span>.
               </p>
-              <a href={links.course} target="_blank" rel="noopener" className="mt-4 inline-block text-sm font-bold text-r3">
-                Homosexuality and the Bible →
-              </a>
             </div>
           </aside>
 
