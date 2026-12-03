@@ -189,23 +189,18 @@ export default function Home() {
                 Start reading →
               </span>
             </Link>
-            <a
-              href={links.course}
-              className="group rounded-[2rem] bg-white p-8 text-ink transition hover:-translate-y-1"
+            <div
+              className="rounded-[2rem] bg-white p-8 text-ink"
               data-reveal
               style={{ ["--d" as string]: "120ms" }}
             >
               <p className="kicker text-muted">Online course · 10 sessions</p>
               <h3 className="mt-3 text-3xl font-extrabold tracking-tight">Homosexuality and the Bible</h3>
               <p className="mt-3 text-ink/75">
-                A self-paced course by Rev. Colleen Darraugh through Mobilizing Love Ministries. Use code{" "}
-                <span className="rounded-md bg-r3/30 px-1.5 py-0.5 font-mono font-bold">FREEMCC</span> and it’s
-                free. (Want to support the outreach? Skip the code. Wink, wink.)
+                <span className="font-bold text-flame">Coming Soon</span>, Rev. Colleen Darraugh’s 10-session,
+                self-paced course.
               </p>
-              <span className="mt-6 inline-block font-bold text-flame group-hover:translate-x-1 transition-transform">
-                Take the course →
-              </span>
-            </a>
+            </div>
           </div>
         </div>
       </section>
