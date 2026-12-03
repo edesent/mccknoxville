@@ -4,7 +4,7 @@ import EventList from "@/components/EventList";
 import MapCard from "@/components/MapCard";
 import Ridges from "@/components/Ridges";
 import { LiveBadge, WaysToJoin } from "@/components/Sunday";
-import { links, mapsUrl, ministries, org, purpose, staff, upcoming, weekly } from "@/lib/site";
+import { mapsUrl, ministries, org, purpose, staff, upcoming, weekly } from "@/lib/site";
 
 // Re-checked hourly so past events fall off by themselves.
 export const revalidate = 3600;
