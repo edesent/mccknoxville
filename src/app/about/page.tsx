@@ -31,8 +31,8 @@ export default function AboutPage() {
           <div className="grid content-start gap-8" data-reveal style={{ ["--d" as string]: "120ms" }}>
             <div className="overflow-hidden rounded-[2rem]">
               <Image
-                src="/photos/colleen-pulpit.jpg"
-                alt="Preaching from the pulpit at MCC Knoxville, with the altar dressed for fall"
+                src="/photos/fb-img-1795974496337.jpg"
+                alt="Preaching from the pulpit at MCC Knoxville with the church dressed for Advent"
                 width={1280}
                 height={640}
                 className="aspect-[16/9] w-full object-cover"
