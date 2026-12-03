@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Obf } from "@/components/Obf";
 import PageHead from "@/components/PageHead";
 import { essay } from "@/lib/essay";
-import { links, org } from "@/lib/site";
+import { org } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Being Christian & Gay",
