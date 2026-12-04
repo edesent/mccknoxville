@@ -290,6 +290,10 @@ export default function Home() {
               Send a message to the Pastor <span aria-hidden="true">→</span>
             </Link>
           </div>
+        </div>
+      </section>
+
+      {/* ---------- Benediction ---------- */}
       <section className="relative isolate overflow-hidden bg-night py-28 text-center text-white sm:py-40">
         <div className="rainbow-rule absolute inset-x-0 top-0" />
         <div className="wrap" data-reveal>
