@@ -33,6 +33,9 @@ export default function GalleryPage() {
                     sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                     className="h-auto w-full object-cover"
                   />
+                  <figcaption className="px-5 py-4 text-center text-base font-medium leading-snug text-ink">
+                    {photo.alt}
+                  </figcaption>
                 </figure>
               ))}
             </div>
