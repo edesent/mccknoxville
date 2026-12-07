@@ -30,11 +30,11 @@ export default async function WatchPage() {
           <a href="#player" className="btn btn-ember">
             Watch here
           </a>
-          <a href={links.facebookLive} className="btn btn-ghost" target="_blank" rel="noopener">
-            Facebook Live
-          </a>
           <a href={links.zoomRegister} className="btn btn-ghost" target="_blank" rel="noopener">
             Zoom
+          </a>
+          <a href={links.facebookLive} className="btn btn-ghost" target="_blank" rel="noopener">
+            Facebook Live
           </a>
         </div>
       </PageHead>
