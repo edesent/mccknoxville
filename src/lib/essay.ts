@@ -32,7 +32,7 @@ export const essay = {
   },
   {
     "k": "p",
-    "t": "Perhaps the most important cultural reality at play in the Hebrew community, for our purposes, is the presence of a patriarchal family model. A phrase popular today is \"Traditional Family Values.\" A \"Leave it to Beaver,\" ideal family is the image the term is usually intended to convey, but that imaginary family not only does not exist in reality today, it never has and least of all in biblical times. The traditional family values of the early Hebrew people included a perception of women and children as property. Their functions were to provide labor, care of parents in their old age, and progeny. Only men had power, authority and control over their own lives. Moreover, polygamy was part of the Hebrew \"traditional family values.\" Polygamy, that is, for men only. Multiple wives were not only legal, but common."
+    "t": "Perhaps the most important cultural reality at play in the Hebrew community, for our purposes, is the presence of a patriarchal family model. A phrase popular today is \"Traditional Family Values.\" A \"Leave it to Beaver\" ideal family is the image the term is usually intended to convey, but that imaginary family not only does not exist in reality today, it never has and least of all in biblical times. The traditional family values of the early Hebrew people included a perception of women and children as property. Their functions were to provide labor, care of parents in their old age, and progeny. Only men had power, authority and control over their own lives. Moreover, polygamy was part of the Hebrew \"traditional family values.\" Polygamy, that is, for men only. Multiple wives were not only legal, but common."
   },
   {
     "k": "h",
