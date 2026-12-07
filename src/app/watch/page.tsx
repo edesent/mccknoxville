@@ -23,7 +23,7 @@ export default async function WatchPage() {
       <PageHead
         kicker="Watch & listen"
         title="Church, wherever you are."
-        lede="Every Sunday at 11 Eastern we’re live right here, and on Facebook and Zoom. Full services and highlights go up on YouTube Sunday afternoon."
+        lede="Every Sunday at 11 am Eastern, we’re live right here, and on Zoom and Facebook. The full service is also on YouTube or you can catch just the Word and Message which is posted by Monday."
       >
         <div className="mt-8 flex flex-wrap items-center gap-3">
           <LiveBadge />
