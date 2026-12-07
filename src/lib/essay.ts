@@ -170,7 +170,7 @@ export const essay = {
   },
   {
     "k": "p",
-    "t": "David is a central and key figure in Old and New Testaments. He, the lad who slew the giant, and was selected by God through Samuel to succeed Saul, Israel's first King, came to be the preeminent figure in the ancestry of Jesus. An evidence to support the claim of Jesus as messiah would be descendence from the genetic line of David. Jesus was a grandchild of David's, several times removed. Born in the city of David, Jesus was heralded as the Son of David upon his entry into Jerusalem on Palm Sunday."
+    "t": "David is a central and key figure in Old and New Testaments. He, the lad who slew the giant, was selected by God through Samuel to succeed Saul, Israel's first King, came to be the preeminent figure in the ancestry of Jesus. An evidence to support the claim of Jesus as messiah would be descendence from the genetic line of David. Jesus was a grandchild of David's, several times removed. Born in the city of David, Jesus was heralded as the Son of David upon his entry into Jerusalem on Palm Sunday."
   },
   {
     "k": "p",
