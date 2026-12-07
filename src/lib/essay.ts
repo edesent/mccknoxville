@@ -28,7 +28,7 @@ export const essay = {
   },
   {
     "k": "p",
-    "t": "\"For many centuries the church ostracized homosexual people from church and community life and gave its blessing to civil persecutions, including killing discovered homosexuals. The theology of this position rests on selective literalism,\" in reading the Bible.[[1]] It is incumbent upon the student of the Bible to come to terms with the original cultural situation and with the biblical writer's use of language and its nuances."
+    "t": "\"For many centuries the church ostracized homosexual people from church and community life and gave its blessing to civil persecutions, including killing discovered homosexuals. The theology of this position rests on selective literalism,\"[[1]] in reading the Bible. It is incumbent upon the student of the Bible to come to terms with the original cultural situation and with the biblical writer's use of language and its nuances."
   },
   {
     "k": "p",
