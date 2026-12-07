@@ -44,7 +44,7 @@ export const essay = {
   },
   {
     "k": "p",
-    "t": "The second story (Genesis 2:5-4b-25) specifically notes that the woman, ishah and the man, ish, [Gen. 2:23] are part of one creation \"flesh of my flesh and bone of my bone,\" are the words the story teller puts in the mouth of ish, describing his female companion. The purpose of the creation of her is to be a partner. The poetic tone of the nouns, ish/isha , indicates \"one source,\" i.e., equality. Only their gender differentiates them. Moreover, in this account, the purpose of the creation of the woman is not so the two can have children, but so that they can be partners---an answer to loneliness. Any contention that their genital differentiation means men cannot lie with men, or women with women, adds a turn to the account which is just not there. It adds the reader's agenda to the biblical story."
+    "t": "The second story (Genesis 2:5-4b-25) specifically notes that the woman, ishah and the man, ish, [Gen. 2:23] are part of one creation. \"Flesh of my flesh and bone of my bone,\" are the words the story teller puts in the mouth of ish, describing his female companion. The purpose of the creation of her is to be a partner. The poetic tone of the nouns, ish/isha , indicates \"one source,\" i.e., equality. Only their gender differentiates them. Moreover, in this account, the purpose of the creation of the woman is not so the two can have children, but so that they can be partners---an answer to loneliness. Any contention that their genital differentiation means men cannot lie with men, or women with women, adds a turn to the account which is just not there. It adds the reader's agenda to the biblical story."
   },
   {
     "k": "p",
