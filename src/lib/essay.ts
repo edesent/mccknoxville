@@ -40,7 +40,7 @@ export const essay = {
   },
   {
     "k": "p",
-    "t": "Examination of the two stories of creation[[2]] is where we start. The first story (Genesis 1:1-2:4a) depicts God creating Adam (Hebrew meaning: the \"earth person,\" I..e. the person made from the dust.) This one person, it turns out, is divided into two persons by God, one male, one female. They are each part of a single act of creation. Their sex differentiates them, but there is no difference in status."
+    "t": "Examination of the two stories of creation[[2]] is where we start. The first story (Genesis 1:1-2:4a) depicts God creating Adam (Hebrew meaning: the \"earth person,\" i.e. the person made from the dust.) This one person, it turns out, is divided into two persons by God, one male, one female. They are each part of a single act of creation. Their sex differentiates them, but there is no difference in status."
   },
   {
     "k": "p",
